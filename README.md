@@ -4,3 +4,5 @@
 - Apuntadores a redes sociales y footer similar a la barra menu.
 
   FV
+
+![Logo](./yellow.png)
