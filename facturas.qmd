@@ -1,0 +1,76 @@
+---
+title: "Facturas"
+---
+
+## Facturas principales de la empresa
+
+```{r}
+#| echo: false
+#| warning: false
+#| message: false
+#| dev-args: {bg: "transparent"}
+
+
+library(tidyverse)
+library(ggplot2)
+library(lubridate)
+library(readxl)
+library(dplyr)
+
+# Carga de datos.
+
+Control_facturas_compras <- read_excel("facturasCompras.xlsx")
+df_limpio <- na.omit(Control_facturas_compras)
+
+df <- df_limpio %>%
+  mutate(FECHA = ymd(FECHA))
+
+resumen <- Control_facturas_compras %>%
+  # 1. Eliminamos las filas vacías (NA)
+  filter(!is.na(CONCEPTO)) %>% 
+  # 2. Agrupamos por la variable categórica (cambia CONCEPTO por MES o PROVEEDOR si prefieres)
+  group_by(CONCEPTO) %>% 
+  # 3. Sumamos las columnas numéricas
+  summarise(
+    CANTIDAD_FACTURAS = n(),
+    SUMA_SIN_IVA = sum(`VALOR SIN IVA`, na.rm = TRUE),
+    SUMA_IVA = sum(IVA, na.rm = TRUE),
+    SUMA_TOTAL = sum(TOTAL, na.rm = TRUE)
+  ) %>% 
+  # 4. Ordenamos de mayor a menor gasto
+  arrange(desc(SUMA_TOTAL))
+
+col_x <- names(resumen)[1]
+
+resumen_largo <- resumen %>%
+  pivot_longer(
+    cols = c(SUMA_SIN_IVA, SUMA_IVA),
+    names_to = "Concepto",
+    values_to = "Monto"
+  )
+
+plot1 <- ggplot(resumen_largo, aes(x = reorder(.data[[col_x]], Monto), y = Monto, fill = Concepto)) +
+  geom_col() +
+  coord_flip() +
+  scale_fill_manual(
+    values = c("SUMA_SIN_IVA" = "#FFEA99", "SUMA_IVA" = "#F2F2F2"),
+    labels = c("Con IVA", "Sin IVA")
+  ) +
+  labs(
+    title = "Desglose de gastos (Base + IVA)",
+    x = col_x,
+    y = "Monto €",
+    fill = "Categoría"
+  ) +
+  theme_minimal() +
+  theme(
+    panel.grid = element_blank(), # Elimina TODAS las líneas de cuadrícula
+    panel.background = element_rect(fill = "transparent", color = NA),
+    plot.background = element_rect(fill = "transparent", color = NA),
+    legend.background = element_rect(fill = "transparent", color = NA),
+    legend.box.background = element_rect(fill = "transparent", color = NA)
+  )
+
+  plot1
+```
+

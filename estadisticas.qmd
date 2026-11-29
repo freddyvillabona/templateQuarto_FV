@@ -1,0 +1,7 @@
+---
+title: "Manitas"
+---
+
+## Quarto
+
+Sección de estadisticas

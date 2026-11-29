@@ -1,0 +1,44 @@
+.navbar-logo {
+  max-height: 40px;
+}
+
+:root, body, #quarto-content, main.content {
+  --bs-body-bg: transparent !important;
+  background-color: transparent !important;
+}
+
+body {
+  background-color: #fffdf5 !important;
+}
+
+#canvas-nodos {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Estilo base de los botones del menú superior */
+.navbar .nav-link {
+  border-radius: 8px;
+  padding: 6px 14px !important;
+  transition: all 0.25s ease;
+  font-weight: 500;
+}
+
+/* Efecto notable al pasar el cursor */
+.navbar .nav-link:hover {
+  background-color: #f5c71a !important; /* Amarillo más intenso que #FFEA99 */
+  color: #000000 !important;
+  transform: translateY(-2px); /* Pequeña elevación */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* Opcional: resalta también la página activa actual */
+.navbar .nav-link.active {
+  background-color: rgba(0, 0, 0, 0.08);
+  font-weight: 700;
+}

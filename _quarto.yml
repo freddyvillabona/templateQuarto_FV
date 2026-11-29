@@ -1,0 +1,31 @@
+project:
+  type: website
+
+website:
+  title: "OBRA"
+  navbar:
+    background: "#FFEA99"
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: facturas.qmd
+        text: Facturas
+      - href: estadisticas.qmd
+        text: Estadistícas
+  page-footer:
+    background: "#FFEA99"
+    left: "© 2026"
+    right:
+      - icon: twitter-x
+        href: https://x.com
+      - icon: linkedin
+        href: https://linkedin.com
+      - icon: instagram
+        href: https://instagram.com
+      - icon: github
+        href: https://github.com
+
+format:
+  html:
+    css: styles.css
+    include-after-body: nodos.html
